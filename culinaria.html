@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culinaria Profesional - Centro de Capacitación</title>
+<link rel="icon" type="image/x-icon" href="CECAP.ico">
+    <link rel="stylesheet" href="styles.css">
+      <link rel="stylesheet" href="culinaria.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+<div class="logo" onclick="window.location.href='index.html'">
+    <img src="CECAP Logo.png" alt="CECAP" class="logo-img">
+    <span class="logo-text">Centro de Capacitación</span>
+</div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="cursos.html" class="nav-link">Cursos</a></li>
+                        <li><a href="culinaria.html" class="nav-link active">Culinaria</a></li>
+                        <li><a href="calendario.html" class="nav-link">Calendario</a></li>
+                        <li><a href="estadisticas.html" class="nav-link">Estadísticas</a></li>
+                    </ul>
+                    <button class="nav-toggle" onclick="toggleMobileNav()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="culinaria-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">Culinaria Profesional</h1>
+                        <p class="hero-subtitle">Programa integral de formación gastronómica</p>
+                        <p class="hero-description">
+                            Un programa completo dividido en 3 módulos progresivos que te prepara para ser un chef profesional.
+                            Desde los fundamentos básicos hasta técnicas avanzadas de cocina internacional y gestión de negocios gastronómicos.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <i class="fas fa-calendar"></i>
+                                <span class="stat-number">10</span>
+                                <span class="stat-label">Meses de duración</span>
+                            </div>
+                            <div class="hero-stat">
+                                <i class="fas fa-layer-group"></i>
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Módulos progresivos</span>
+                            </div>
+                            <div class="hero-stat">
+                                <i class="fas fa-book"></i>
+                                <span class="stat-number" id="totalCulinariaSubjects">24</span>
+                                <span class="stat-label">Materias especializadas</span>
+                            </div>
+                            <div class="hero-stat">
+                                <i class="fas fa-users"></i>
+                                <span class="stat-number" id="culinariaParticipants">40</span>
+                                <span class="stat-label">Estudiantes inscritos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="chef-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Overview -->
+        <section class="section">
+            <div class="container">
+                <div class="program-overview">
+                    <h2 class="section-title">Estructura del Programa</h2>
+                    <div class="program-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker module-1">
+                                <span>1</span>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Módulo 1 - Fundamentos</h3>
+                                <p class="timeline-period">17 Febrero - 25 Abril 2025</p>
+                                <p>Bases sólidas de la cocina profesional, tecnología culinaria y nutrición.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker module-2">
+                                <span>2</span>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Módulo 2 - Especialización</h3>
+                                <p class="timeline-period">5 Mayo - 25 Julio 2025</p>
+                                <p>Cocina internacional, panadería, pastelería y técnicas avanzadas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker module-3">
+                                <span>3</span>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Módulo 3 - Profesionalización</h3>
+                                <p class="timeline-period">4 Agosto - 24 Octubre 2025</p>
+                                <p>Cocina creativa, gestión empresarial y preparación para la industria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Módulos del Programa</h2>
+                
+                <!-- Module 1 -->
+                <div class="module-section" id="module1">
+                    <div class="module-header">
+                        <div class="module-title-section">
+                            <div class="module-number">01</div>
+                            <div class="module-info">
+                                <h3 class="module-title">Fundamentos Culinarios</h3>
+                                <p class="module-period">17 Febrero - 25 Abril 2025</p>
+                                <p class="module-description">
+                                    Establece las bases sólidas de la cocina profesional con conocimientos en tecnología culinaria,
+                                    nutrición, cocina guatemalteca y gestión de negocios.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <div class="status-indicator active">
+                                <i class="fas fa-play-circle"></i>
+                                <span>En Progreso</span>
+                            </div>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                                <span class="progress-text">75% Completado</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <div class="subjects-grid" id="module1Subjects">
+                            <!-- Se llena con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-section" id="module2">
+                    <div class="module-header">
+                        <div class="module-title-section">
+                            <div class="module-number">02</div>
+                            <div class="module-info">
+                                <h3 class="module-title">Especialización Gastronómica</h3>
+                                <p class="module-period">5 Mayo - 25 Julio 2025</p>
+                                <p class="module-description">
+                                    Profundiza en técnicas especializadas con cocina internacional, panadería, pastelería
+                                    y desarrollo de habilidades computacionales y de marketing.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <div class="status-indicator upcoming">
+                                <i class="fas fa-clock"></i>
+                                <span>Próximo</span>
+                            </div>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Completado</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <div class="subjects-grid" id="module2Subjects">
+                            <!-- Se llena con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-section" id="module3">
+                    <div class="module-header">
+                        <div class="module-title-section">
+                            <div class="module-number">03</div>
+                            <div class="module-info">
+                                <h3 class="module-title">Profesionalización Culinaria</h3>
+                                <p class="module-period">4 Agosto - 24 Octubre 2025</p>
+                                <p class="module-description">
+                                    Culmina tu formación con cocina creativa, técnicas dietéticas y ecológicas, 
+                                    repostería profesional y preparación integral para la industria gastronómica.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <div class="status-indicator upcoming">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>Pendiente</span>
+                            </div>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Completado</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <div class="subjects-grid" id="module3Subjects">
+                            <!-- Se llena con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Progress Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Progreso de Estudiantes</h2>
+                
+                <div class="progress-overview">
+                    <div class="progress-stats">
+                        <div class="progress-stat">
+                            <div class="progress-stat-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="progress-stat-content">
+                                <div class="stat-number" id="graduatedStudents">0</div>
+                                <div class="stat-label">Graduados</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-stat">
+                            <div class="progress-stat-icon active">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <div class="progress-stat-content">
+                                <div class="stat-number" id="currentStudents">40</div>
+                                <div class="stat-label">Estudiantes Actuales</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-stat">
+                            <div class="progress-stat-icon">
+                                <i class="fas fa-female"></i>
+                            </div>
+                            <div class="progress-stat-content">
+                                <div class="stat-number" id="femaleStudents">25</div>
+                                <div class="stat-label">Mujeres</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-stat">
+                            <div class="progress-stat-icon">
+                                <i class="fas fa-male"></i>
+                            </div>
+                            <div class="progress-stat-content">
+                                <div class="stat-number" id="maleStudents">15</div>
+                                <div class="stat-label">Hombres</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade Distribution -->
+                <div class="grade-distribution">
+                    <h3>Distribución de Calificaciones por Módulo</h3>
+                    <div class="grade-chart">
+                        <div class="grade-module">
+                            <h4>Módulo 1</h4>
+                            <div class="grade-bars">
+                                <div class="grade-bar">
+                                    <span class="grade-label">Excelente (90-100)</span>
+                                    <div class="grade-progress">
+                                        <div class="grade-fill excellent" style="width: 45%"></div>
+                                    </div>
+                                    <span class="grade-percentage">45%</span>
+                                </div>
+                                <div class="grade-bar">
+                                    <span class="grade-label">Muy Bueno (80-89)</span>
+                                    <div class="grade-progress">
+                                        <div class="grade-fill very-good" style="width: 35%"></div>
+                                    </div>
+                                    <span class="grade-percentage">35%</span>
+                                </div>
+                                <div class="grade-bar">
+                                    <span class="grade-label">Bueno (70-79)</span>
+                                    <div class="grade-progress">
+                                        <div class="grade-fill good" style="width: 15%"></div>
+                                    </div>
+                                    <span class="grade-percentage">15%</span>
+                                </div>
+                                <div class="grade-bar">
+                                    <span class="grade-label">Regular (60-69)</span>
+                                    <div class="grade-progress">
+                                        <div class="grade-fill regular" style="width: 5%"></div>
+                                    </div>
+                                    <span class="grade-percentage">5%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructors Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Equipo de Instructores</h2>
+                <div class="instructors-grid">
+                    <div class="instructor-card">
+                        <div class="instructor-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="instructor-info">
+                            <h4 class="instructor-name">Chef Santos</h4>
+                            <p class="instructor-title">Chef Principal</p>
+                            <p class="instructor-subjects">Tecnología Culinaria, Cocina Guatemalteca, Cocina Internacional, Cocina Dietética, Cocina Ecológica</p>
+                            <div class="instructor-experience">
+                                <i class="fas fa-medal"></i>
+                                <span>15+ años de experiencia</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <div class="instructor-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="instructor-info">
+                            <h4 class="instructor-name">Chef Ramos</h4>
+                            <p class="instructor-title">Especialista en Cocina Creativa</p>
+                            <p class="instructor-subjects">Cocina Creativa, Técnicas Avanzadas</p>
+                            <div class="instructor-experience">
+                                <i class="fas fa-medal"></i>
+                                <span>12+ años de experiencia</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <div class="instructor-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="instructor-info">
+                            <h4 class="instructor-name">Chef Santiago</h4>
+                            <p class="instructor-title">Maestro Pastelero</p>
+                            <p class="instructor-subjects">Panadería, Pastelería, Repostería Profesional</p>
+                            <div class="instructor-experience">
+                                <i class="fas fa-medal"></i>
+                                <span>10+ años de experiencia</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <div class="instructor-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="instructor-info">
+                            <h4 class="instructor-name">Chef Jorge</h4>
+                            <p class="instructor-title">Especialista en Desayunos</p>
+                            <p class="instructor-subjects">Cocina de Desayuno, Brunchs</p>
+                            <div class="instructor-experience">
+                                <i class="fas fa-medal"></i>
+                                <span>8+ años de experiencia</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <div class="instructor-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="instructor-info">
+                            <h4 class="instructor-name">Christian Chacon</h4>
+                            <p class="instructor-title">Nutricionista</p>
+                            <p class="instructor-subjects">Nutrición, Salud Nutricional Comunitaria</p>
+                            <div class="instructor-experience">
+                                <i class="fas fa-medal"></i>
+                                <span>Especialista certificado</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <div class="instructor-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="instructor-info">
+                            <h4 class="instructor-name">Vanessa</h4>
+                            <p class="instructor-title">Gestión Empresarial</p>
+                            <p class="instructor-subjects">Gestión de Negocios</p>
+                            <div class="instructor-experience">
+                                <i class="fas fa-medal"></i>
+                                <span>Experta en negocios</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Instalaciones</h2>
+                <div class="facilities-grid">
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="facility-info">
+                            <h4>Cocina de Culinaria</h4>
+                            <p>Cocina profesional completamente equipada con estaciones individuales y equipos de última generación.</p>
+                            <ul class="facility-features">
+                                <li><i class="fas fa-check"></i> 20 estaciones de trabajo</li>
+                                <li><i class="fas fa-check"></i> Hornos profesionales</li>
+                                <li><i class="fas fa-check"></i> Equipos de refrigeración</li>
+                                <li><i class="fas fa-check"></i> Área de preparación</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="facility-info">
+                            <h4>Laboratorio de Tecnología Culinaria</h4>
+                            <p>Espacio especializado para el estudio de tecnología y ciencia de los alimentos.</p>
+                            <ul class="facility-features">
+                                <li><i class="fas fa-check"></i> Equipos de medición</li>
+                                <li><i class="fas fa-check"></i> Instrumentos de análisis</li>
+                                <li><i class="fas fa-check"></i> Área de experimentación</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="facility-info">
+                            <h4>Laboratorio de Computación</h4>
+                            <p>Aula moderna para clases de computación, inglés y marketing digital gastronómico.</p>
+                            <ul class="facility-features">
+                                <li><i class="fas fa-check"></i> 30 computadoras</li>
+                                <li><i class="fas fa-check"></i> Software especializado</li>
+                                <li><i class="fas fa-check"></i> Internet de alta velocidad</li>
+                                <li><i class="fas fa-check"></i> Proyector multimedia</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Centro de Capacitación</h4>
+                    <p>Formando profesionales para el futuro</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="cursos.html">Cursos</a></li>
+                        <li><a href="calendario.html">Calendario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sistema</h4>
+                    <p>Gestión de Cursos v2.0</p>
+                    <p>&copy; 2025 Todos los derechos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="culinaria.js"></script>
+</body>
+</html>

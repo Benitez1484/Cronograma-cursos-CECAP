@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Cursos - Centro de Capacitación</title>
+<link rel="icon" type="image/x-icon" href="CECAP.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="calendario.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+<div class="logo" onclick="window.location.href='index.html'">
+    <img src="CECAP Logo.png" alt="CECAP" class="logo-img">
+    <span class="logo-text">Centro de Capacitación</span>
+</div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="cursos.html" class="nav-link">Cursos</a></li>
+                        <li><a href="culinaria.html" class="nav-link">Culinaria</a></li>
+                        <li><a href="calendario.html" class="nav-link active">Calendario</a></li>
+                        <li><a href="estadisticas.html" class="nav-link">Estadísticas</a></li>
+                    </ul>
+                    <button class="nav-toggle" onclick="toggleMobileNav()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Page Header -->
+        <section class="section">
+            <div class="container">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Calendario de Cursos</h1>
+                        <p class="page-subtitle">Visualiza la programación completa de todos los cursos</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-secondary" onclick="exportCalendar()">
+                            <i class="fas fa-download"></i>
+                            Exportar
+                        </button>
+                        <button class="btn btn-secondary" onclick="printCalendar()">
+                            <i class="fas fa-print"></i>
+                            Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Controls -->
+        <section class="section">
+            <div class="container">
+                <div class="calendar-controls-section">
+                    <div class="calendar-navigation">
+                        <button class="btn btn-secondary" onclick="previousMonth()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="current-month-display">
+                            <h2 id="currentMonthYear"></h2>
+                        </div>
+                        <button class="btn btn-secondary" onclick="nextMonth()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="btn btn-primary" onclick="goToToday()">
+                            <i class="fas fa-calendar-day"></i>
+                            Hoy
+                        </button>
+                    </div>
+                    
+<div class="view-mode-toggle">
+    <button class="btn btn-sm" id="weekViewBtn" onclick="setCalendarView('week')">
+        <i class="fas fa-calendar-week"></i>
+        Semana
+    </button>
+    <button class="btn btn-sm" id="listViewBtn" onclick="setCalendarView('list')">
+        <i class="fas fa-list"></i>
+        Lista
+    </button>
+</div>
+                </div>
+                
+                <!-- Filters -->
+                <div class="calendar-filters">
+                    <select id="calendarCategoryFilter" onchange="applyCalendarFilters()" class="filter-select">
+                        <option value="">Todas las Categorías</option>
+                        <option value="Culinaria">Culinaria</option>
+                        <option value="Idiomas">Idiomas</option>
+                        <option value="Confección">Confección</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Tecnología">Tecnología</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                    
+                    <select id="calendarLocationFilter" onchange="applyCalendarFilters()" class="filter-select">
+                        <option value="">Todas las Ubicaciones</option>
+                        <option value="Salón">Salón</option>
+                        <option value="Cocina de Culinaria">Cocina de Culinaria</option>
+                        <option value="Laboratorio">Laboratorio</option>
+                        <option value="Sala de Confección">Sala de Confección</option>
+                        <option value="Carpintería">Carpintería</option>
+                    </select>
+                    
+                    <select id="calendarTypeFilter" onchange="applyCalendarFilters()" class="filter-select">
+                        <option value="">Todos los Tipos</option>
+                        <option value="Curso Vocacional">Curso Vocacional</option>
+                        <option value="Taller Especializado">Taller Especializado</option>
+                        <option value="Taller Prevocacional">Taller Prevocacional</option>
+                    </select>
+                    
+                    <button class="btn btn-secondary btn-sm" onclick="clearCalendarFilters()">
+                        <i class="fas fa-times"></i>
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Grid -->
+        <section class="section">
+            <div class="container">
+                <div id="calendarContainer" class="calendar-main-container">
+                    <!-- El calendario se generará aquí -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Legend -->
+        <section class="section">
+            <div class="container">
+                <div class="calendar-legend">
+                    <h3>Leyenda</h3>
+                    <div class="legend-grid">
+                        <div class="legend-item">
+                            <div class="legend-color status-active"></div>
+                            <span>En Progreso</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color status-upcoming"></div>
+                            <span>Próximos</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color status-completed"></div>
+                            <span>Finalizados</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color type-vocacional"></div>
+                            <span>Curso Vocacional</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color type-especializado"></div>
+                            <span>Taller Especializado</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color type-prevocacional"></div>
+                            <span>Taller Prevocacional</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Schedule Sidebar -->
+        <div id="dailyScheduleSidebar" class="daily-schedule-sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebarDate">Cursos del Día</h3>
+                <button class="sidebar-close" onclick="closeDailySchedule()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="sidebar-content" id="sidebarContent">
+                <!-- El contenido se llenará dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Centro de Capacitación</h4>
+                    <p>Formando profesionales para el futuro</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="cursos.html">Cursos</a></li>
+                        <li><a href="calendario.html">Calendario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sistema</h4>
+                    <p>Gestión de Cursos v2.0</p>
+                    <p>&copy; 2025 Todos los derechos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="calendario.js"></script>
+</body>
+</html>

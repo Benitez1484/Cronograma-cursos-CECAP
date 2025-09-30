@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Capacitación - Sistema de Gestión</title>
+<link rel="icon" type="image/x-icon" href="CECAP.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+<div class="logo" onclick="window.location.href='index.html'">
+    <img src="CECAP Logo.png" alt="CECAP" class="logo-img">
+    <span class="logo-text">Centro de Capacitación</span>
+</div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link active">Inicio</a></li>
+                        <li><a href="cursos.html" class="nav-link">Cursos</a></li>
+                        <li><a href="culinaria.html" class="nav-link">Culinaria</a></li>
+                        <li><a href="calendario.html" class="nav-link">Calendario</a></li>
+                        <li><a href="estadisticas.html" class="nav-link">Estadísticas</a></li>
+                    </ul>
+                    <button class="nav-toggle" onclick="toggleMobileNav()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Sistema de Gestión de Cursos</h1>
+                    <p class="hero-subtitle">Centro de Capacitación Profesional 2025</p>
+                    
+                    <!-- Stats Cards - ORDENADAS Y ANIMADAS -->
+                    <div class="stats-grid">
+                        <div class="stat-card" onclick="window.location.href='cursos.html'">
+                            <div class="stat-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalCourses">0</div>
+                                <div class="stat-label">Total Cursos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" onclick="window.location.href='cursos.html?status=active'">
+                            <div class="stat-icon active">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="activeCourses">0</div>
+                                <div class="stat-label">Cursos Activos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" onclick="window.location.href='estadisticas.html'">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalParticipants">0</div>
+                                <div class="stat-label">Participantes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" onclick="window.location.href='calendario.html'">
+                            <div class="stat-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalLocations">0</div>
+                                <div class="stat-label">Ubicaciones</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions - MEJORADAS -->
+        <section class="section">
+            <div class="container">
+                <div class="quick-actions">
+                    <button class="btn btn-primary" onclick="window.location.href='cursos.html?action=add'">
+                        <i class="fas fa-plus"></i>
+                        Agregar Curso
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='cursos.html'">
+                        <i class="fas fa-list"></i>
+                        Ver Todos los Cursos
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='calendario.html'">
+                        <i class="fas fa-calendar"></i>
+                        Ver Calendario
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='estadisticas.html'">
+                        <i class="fas fa-chart-bar"></i>
+                        Ver Estadísticas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section - MEJORADA Y ORGANIZADA -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Categorías de Cursos</h2>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="window.location.href='cursos.html?category=Culinaria'">
+                        <div class="category-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Culinaria</h3>
+                            <p class="category-count" id="culinariaCount">0 cursos</p>
+                            <p class="category-description">Formación profesional en artes culinarias</p>
+                        </div>
+                    </div>
+
+                    <div class="category-card" onclick="window.location.href='cursos.html?category=Idiomas'">
+                        <div class="category-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Idiomas</h3>
+                            <p class="category-count" id="idiomasCount">0 cursos</p>
+                            <p class="category-description">Inglés y español para todos los niveles</p>
+                        </div>
+                    </div>
+
+                    <div class="category-card" onclick="window.location.href='cursos.html?category=Confección'">
+                        <div class="category-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Confección</h3>
+                            <p class="category-count" id="confeccionCount">0 cursos</p>
+                            <p class="category-description">Corte, confección y bordado artesanal</p>
+                        </div>
+                    </div>
+
+                    <div class="category-card" onclick="window.location.href='cursos.html?category=Marketing'">
+                        <div class="category-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Marketing</h3>
+                            <p class="category-count" id="marketingCount">0 cursos</p>
+                            <p class="category-description">Marketing digital y estrategias comerciales</p>
+                        </div>
+                    </div>
+
+                    <div class="category-card" onclick="window.location.href='cursos.html?category=Tecnología'">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Tecnología</h3>
+                            <p class="category-count" id="tecnologiaCount">0 cursos</p>
+                            <p class="category-description">Computación y herramientas digitales</p>
+                        </div>
+                    </div>
+
+                    <div class="category-card" onclick="window.location.href='cursos.html?category=Otros'">
+                        <div class="category-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Otros</h3>
+                            <p class="category-count" id="otrosCount">0 cursos</p>
+                            <p class="category-description">Contabilidad, proyectos y más</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Courses - MEJORADO CON MEJOR DISEÑO -->
+        <section class="section" style="background: var(--gray-50);">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: var(--spacing-8);">
+                    <h2 class="section-title">Cursos de Hoy</h2>
+                    <p style="color: var(--gray-600); font-size: 1.125rem;" id="todayDateDisplay"></p>
+                </div>
+                
+                <div class="today-courses-container">
+                    <div class="today-courses" id="todayCourses">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Cargando cursos del día...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity - MEJOR ORGANIZADA -->
+        <section class="section">
+            <div class="container">
+                <div class="activity-grid">
+                    <div class="activity-card">
+                        <div class="activity-card-header">
+                            <h3 class="activity-title">
+                                <i class="fas fa-calendar-plus"></i>
+                                Próximos Inicios
+                            </h3>
+                            <button class="btn btn-sm btn-secondary" onclick="window.location.href='cursos.html?status=upcoming'">
+                                Ver Todos
+                            </button>
+                        </div>
+                        <div class="activity-list" id="upcomingCourses">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="activity-card-header">
+                            <h3 class="activity-title">
+                                <i class="fas fa-calendar-check"></i>
+                                Finalizando Pronto
+                            </h3>
+                            <button class="btn btn-sm btn-secondary" onclick="window.location.href='cursos.html?status=active'">
+                                Ver Todos
+                            </button>
+                        </div>
+                        <div class="activity-list" id="endingCourses">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Centro de Capacitación</h4>
+                    <p>Formando profesionales para el futuro</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="cursos.html">Cursos</a></li>
+                        <li><a href="calendario.html">Calendario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sistema</h4>
+                    <p>Gestión de Cursos v2.0</p>
+                    <p>&copy; 2025 Todos los derechos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,803 @@
+/* calendario.css - Estilos específicos para el calendario */
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+}
+
+.page-header-content {
+    flex: 1;
+}
+
+.page-title {
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-2);
+}
+
+.page-subtitle {
+    color: var(--gray-600);
+    font-size: var(--font-size-lg);
+}
+
+.page-header-actions {
+    display: flex;
+    gap: var(--spacing-3);
+    flex-wrap: wrap;
+}
+
+/* Calendar Controls */
+.calendar-controls-section {
+    background: white;
+    padding: var(--spacing-6);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--gray-200);
+    margin-bottom: var(--spacing-6);
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+}
+
+.current-month-display h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--gray-900);
+    min-width: 250px;
+    text-align: center;
+}
+
+.view-mode-toggle {
+    display: flex;
+    gap: var(--spacing-2);
+    justify-content: center;
+    margin-bottom: var(--spacing-4);
+}
+
+.view-mode-toggle .btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Calendar Filters */
+.calendar-filters {
+    display: flex;
+    gap: var(--spacing-3);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    padding: var(--spacing-3);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    background: white;
+    min-width: 200px;
+}
+
+/* Calendar Main Container */
+.calendar-main-container {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Month View */
+.calendar-month-view {
+    width: 100%;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--primary-color);
+    color: white;
+}
+
+.calendar-day-header {
+    padding: var(--spacing-4);
+    text-align: center;
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+}
+
+.calendar-body {
+    display: grid;
+}
+
+.calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.calendar-week:last-child {
+    border-bottom: none;
+}
+
+.calendar-day {
+    min-height: 120px;
+    padding: var(--spacing-2);
+    border-right: 1px solid var(--gray-200);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+.calendar-day:hover {
+    background-color: var(--gray-50);
+}
+
+.calendar-day:nth-child(7n) {
+    border-right: none;
+}
+
+.calendar-day.other-month {
+    background-color: var(--gray-50);
+    opacity: 0.6;
+}
+
+.calendar-day.today {
+    background-color: rgba(37, 99, 235, 0.1);
+}
+
+.calendar-day.today .day-number {
+    background-color: var(--primary-color);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day-number {
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-2);
+}
+
+.day-events {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.calendar-event {
+    padding: 2px 6px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.calendar-event:hover {
+    transform: translateX(2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.event-time {
+    font-weight: 600;
+    font-size: 0.65rem;
+}
+
+.event-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Colores por tipo de curso */
+.calendar-event.type-curso-vocacional {
+    background-color: rgba(37, 99, 235, 0.15);
+    color: var(--primary-color);
+    border-left: 3px solid var(--primary-color);
+}
+
+.calendar-event.type-taller-especializado {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--warning-color);
+    border-left: 3px solid var(--warning-color);
+}
+
+.calendar-event.type-taller-prevocacional {
+    background-color: rgba(6, 182, 212, 0.15);
+    color: var(--info-color);
+    border-left: 3px solid var(--info-color);
+}
+
+/* Estados */
+.calendar-event.status-active {
+    opacity: 1;
+}
+
+.calendar-event.status-upcoming {
+    opacity: 0.8;
+}
+
+.calendar-event.status-completed {
+    opacity: 0.6;
+}
+
+.more-events {
+    font-size: 0.7rem;
+    color: var(--gray-600);
+    font-weight: 500;
+    text-align: center;
+    padding: 2px;
+    margin-top: 2px;
+}
+
+/* Week View */
+.calendar-week-view {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.week-header {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    background: var(--gray-50);
+    border-bottom: 2px solid var(--gray-300);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.time-column-header {
+    padding: var(--spacing-4);
+    font-weight: 600;
+    color: var(--gray-700);
+    border-right: 1px solid var(--gray-300);
+}
+
+.week-day-header {
+    padding: var(--spacing-4);
+    text-align: center;
+    border-right: 1px solid var(--gray-300);
+}
+
+.week-day-header.today {
+    background-color: rgba(37, 99, 235, 0.1);
+}
+
+.day-name {
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: var(--font-size-sm);
+}
+
+.day-date {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: var(--spacing-1);
+}
+
+.week-body {
+    display: grid;
+}
+
+.week-hour-row {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 60px;
+}
+
+.time-cell {
+    padding: var(--spacing-2);
+    border-right: 1px solid var(--gray-300);
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    text-align: center;
+    background: var(--gray-50);
+}
+
+.week-time-slot {
+    padding: var(--spacing-2);
+    border-right: 1px solid var(--gray-200);
+    position: relative;
+}
+
+.week-event {
+    padding: var(--spacing-2);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-1);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.week-event:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.week-event.type-curso-vocacional {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.week-event.type-taller-especializado {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.week-event.type-taller-prevocacional {
+    background-color: var(--info-color);
+    color: white;
+}
+
+.week-event .event-time {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+.week-event .event-name {
+    font-weight: 600;
+    margin: var(--spacing-1) 0;
+}
+
+.week-event .event-location {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+/* List View */
+.calendar-list-view {
+    padding: var(--spacing-4);
+}
+
+.list-month-section {
+    margin-bottom: var(--spacing-8);
+}
+
+.list-month-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-4);
+    padding-bottom: var(--spacing-3);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.list-courses {
+    display: grid;
+    gap: var(--spacing-4);
+}
+
+.list-course-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: var(--spacing-4);
+    padding: var(--spacing-4);
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    transition: all 0.2s;
+    align-items: center;
+}
+
+.list-course-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.list-course-item.type-curso-vocacional {
+    border-left: 4px solid var(--primary-color);
+}
+
+.list-course-item.type-taller-especializado {
+    border-left: 4px solid var(--warning-color);
+}
+
+.list-course-item.type-taller-prevocacional {
+    border-left: 4px solid var(--info-color);
+}
+
+.list-course-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.date-icon {
+    text-align: center;
+    background: var(--gray-100);
+    padding: var(--spacing-3);
+    border-radius: var(--border-radius);
+}
+
+.date-day {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1;
+}
+
+.date-month {
+    font-size: var(--font-size-xs);
+    color: var(--gray-600);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.list-course-content {
+    flex: 1;
+}
+
+.list-course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-2);
+}
+
+.list-course-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 0;
+}
+
+.course-status-badge {
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.course-status-badge.status-active {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--success-color);
+}
+
+.course-status-badge.status-upcoming {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--warning-color);
+}
+
+.course-status-badge.status-completed {
+    background-color: rgba(107, 114, 128, 0.15);
+    color: var(--gray-600);
+}
+
+.list-course-details,
+.list-course-info {
+    display: flex;
+    gap: var(--spacing-4);
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    margin-top: var(--spacing-2);
+}
+
+.list-course-details span,
+.list-course-info span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.list-course-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    align-items: flex-end;
+}
+
+.course-type-badge,
+.course-category-badge {
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    background-color: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.no-courses-list {
+    text-align: center;
+    padding: var(--spacing-16);
+    color: var(--gray-500);
+}
+
+.no-courses-list i {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-4);
+    color: var(--gray-400);
+}
+
+/* Calendar Legend */
+.calendar-legend {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-6);
+    margin-top: var(--spacing-6);
+}
+
+.calendar-legend h3 {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-4);
+}
+
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-4);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.legend-color {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--border-radius-sm);
+}
+
+.legend-color.status-active {
+    background-color: var(--success-color);
+}
+
+.legend-color.status-upcoming {
+    background-color: var(--warning-color);
+}
+
+.legend-color.status-completed {
+    background-color: var(--gray-500);
+}
+
+.legend-color.type-vocacional {
+    background-color: var(--primary-color);
+}
+
+.legend-color.type-especializado {
+    background-color: var(--warning-color);
+}
+
+.legend-color.type-prevocacional {
+    background-color: var(--info-color);
+}
+
+/* Daily Schedule Sidebar */
+.daily-schedule-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: white;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    z-index: 1001;
+    overflow-y: auto;
+}
+
+.daily-schedule-sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    padding: var(--spacing-6);
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.sidebar-header h3 {
+    font-size: var(--font-size-xl);
+    margin: 0;
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+    padding: var(--spacing-2);
+    border-radius: var(--border-radius);
+    transition: background-color 0.2s;
+}
+
+.sidebar-close:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-content {
+    padding: var(--spacing-4);
+}
+
+.sidebar-course {
+    padding: var(--spacing-4);
+    margin-bottom: var(--spacing-3);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--gray-200);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sidebar-course:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+    transform: translateX(-4px);
+}
+
+.sidebar-course.type-curso-vocacional {
+    border-left: 4px solid var(--primary-color);
+}
+
+.sidebar-course.type-taller-especializado {
+    border-left: 4px solid var(--warning-color);
+}
+
+.sidebar-course.type-taller-prevocacional {
+    border-left: 4px solid var(--info-color);
+}
+
+.sidebar-course-time {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-2);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.sidebar-course-info h4 {
+    font-size: var(--font-size-lg);
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-2);
+}
+
+.sidebar-course-info p {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    margin-bottom: var(--spacing-1);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.sidebar-course-badges {
+    display: flex;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-3);
+    flex-wrap: wrap;
+}
+
+.badge-status,
+.badge-type {
+    padding: var(--spacing-1) var(--spacing-2);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+}
+
+.badge-status.status-active {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--success-color);
+}
+
+.badge-status.status-upcoming {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--warning-color);
+}
+
+.badge-status.status-completed {
+    background-color: rgba(107, 114, 128, 0.15);
+    color: var(--gray-600);
+}
+
+.badge-type {
+    background-color: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.no-courses-day {
+    text-align: center;
+    padding: var(--spacing-12);
+    color: var(--gray-500);
+}
+
+.no-courses-day i {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-4);
+    color: var(--gray-400);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .calendar-day {
+        min-height: 80px;
+    }
+    
+    .calendar-event {
+        font-size: 0.6rem;
+    }
+    
+    .event-time {
+        display: none;
+    }
+    
+    .week-header,
+    .week-hour-row {
+        grid-template-columns: 60px repeat(7, 100px);
+    }
+    
+    .calendar-week-view {
+        overflow-x: scroll;
+    }
+    
+    .list-course-item {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-3);
+    }
+    
+    .list-course-actions {
+        align-items: flex-start;
+        flex-direction: row;
+    }
+    
+    .daily-schedule-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .calendar-filters {
+        flex-direction: column;
+    }
+    
+    .filter-select {
+        width: 100%;
+    }
+}
+
+@media print {
+    .calendar-controls-section,
+    .calendar-filters,
+    .calendar-legend,
+    .page-header-actions,
+    .daily-schedule-sidebar {
+        display: none !important;
+    }
+    
+    .calendar-day {
+        break-inside: avoid;
+    }
+}

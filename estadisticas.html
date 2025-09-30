@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas - Centro de Capacitación</title>
+<link rel="icon" type="image/x-icon" href="CECAP.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="estadisticas.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+<div class="logo" onclick="window.location.href='index.html'">
+    <img src="CECAP Logo.png" alt="CECAP" class="logo-img">
+    <span class="logo-text">Centro de Capacitación</span>
+</div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="cursos.html" class="nav-link">Cursos</a></li>
+                        <li><a href="culinaria.html" class="nav-link">Culinaria</a></li>
+                        <li><a href="calendario.html" class="nav-link">Calendario</a></li>
+                        <li><a href="estadisticas.html" class="nav-link active">Estadísticas</a></li>
+                    </ul>
+                    <button class="nav-toggle" onclick="toggleMobileNav()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Page Header -->
+        <section class="section">
+            <div class="container">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Estadísticas y Análisis</h1>
+                        <p class="page-subtitle">Análisis detallado de cursos, participantes y tendencias</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-secondary" onclick="exportStatistics()">
+                            <i class="fas fa-download"></i>
+                            Exportar Reporte
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.print()">
+                            <i class="fas fa-print"></i>
+                            Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Section - CORREGIDO CON AÑO -->
+        <section class="section">
+            <div class="container">
+                <div class="stats-filters">
+                    <h3><i class="fas fa-filter"></i> Filtros de Análisis</h3>
+                    <div class="filters-row">
+                        <!-- NUEVO: Filtro de Año -->
+                        <select id="statsYearFilter" onchange="applyStatsFilters()" class="filter-select">
+                            <option value="">Todos los años</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                        
+                        <select id="statsMonthFilter" onchange="applyStatsFilters()" class="filter-select">
+                            <option value="">Todos los meses</option>
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                        
+                        <select id="statsCategoryFilter" onchange="applyStatsFilters()" class="filter-select">
+                            <option value="">Todas las categorías</option>
+                            <option value="Culinaria">Culinaria</option>
+                            <option value="Idiomas">Idiomas</option>
+                            <option value="Confección">Confección</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Tecnología">Tecnología</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                        
+                        <select id="statsStatusFilter" onchange="applyStatsFilters()" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="active">En Progreso</option>
+                            <option value="upcoming">Próximos</option>
+                            <option value="completed">Finalizados</option>
+                        </select>
+                        
+                        <button class="btn btn-secondary" onclick="clearStatsFilters()">
+                            <i class="fas fa-times"></i>
+                            Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview Stats -->
+        <section class="section">
+            <div class="container">
+                <div class="stats-overview-grid">
+                    <div class="stat-overview-card">
+                        <div class="stat-icon-large">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-number-large" id="statTotalCourses">0</div>
+                            <div class="stat-label-large">Total de Cursos</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+12% vs mes anterior</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-overview-card">
+                        <div class="stat-icon-large success">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-number-large" id="statActiveCourses">0</div>
+                            <div class="stat-label-large">Cursos Activos</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>Todos en marcha</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-overview-card">
+                        <div class="stat-icon-large warning">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-number-large" id="statTotalParticipants">0</div>
+                            <div class="stat-label-large">Total Participantes</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="participantChange">+15% capacidad</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-overview-card">
+                        <div class="stat-icon-large info">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-number-large" id="statCompletionRate">0%</div>
+                            <div class="stat-label-large">Tasa de Finalización</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>Excelente desempeño</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gender Distribution -->
+        <section class="section">
+            <div class="container">
+                <div class="stats-row">
+                    <div class="stats-card">
+                        <div class="stats-card-header">
+                            <h3>Distribución por Género</h3>
+                            <div class="stats-period">
+                                <i class="fas fa-calendar"></i>
+                                <span>Año 2025</span>
+                            </div>
+                        </div>
+                        <div class="stats-card-body">
+                            <div class="gender-chart">
+                                <div class="gender-stat-item">
+                                    <div class="gender-info">
+                                        <div class="gender-icon women">
+                                            <i class="fas fa-female"></i>
+                                        </div>
+                                        <div class="gender-details">
+                                            <span class="gender-label">Mujeres</span>
+                                            <span class="gender-count" id="womenCount">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="gender-bar-container">
+                                        <div class="gender-bar">
+                                            <div class="gender-bar-fill women" id="womenBar" style="width: 0%"></div>
+                                        </div>
+                                        <span class="gender-percentage" id="womenPercentage">0%</span>
+                                    </div>
+                                </div>
+
+                                <div class="gender-stat-item">
+                                    <div class="gender-info">
+                                        <div class="gender-icon men">
+                                            <i class="fas fa-male"></i>
+                                        </div>
+                                        <div class="gender-details">
+                                            <span class="gender-label">Hombres</span>
+                                            <span class="gender-count" id="menCount">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="gender-bar-container">
+                                        <div class="gender-bar">
+                                            <div class="gender-bar-fill men" id="menBar" style="width: 0%"></div>
+                                        </div>
+                                        <span class="gender-percentage" id="menPercentage">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gender-insights">
+                                <div class="insight-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Mayor participación femenina en cursos de confección</span>
+                                </div>
+                                <div class="insight-item">
+                                    <i class="fas fa-balance-scale"></i>
+                                    <span>Distribución equilibrada en programas técnicos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card">
+                        <div class="stats-card-header">
+                            <h3>Cursos por Categoría</h3>
+                            <div class="stats-period">
+                                <i class="fas fa-tag"></i>
+                                <span>Todas las categorías</span>
+                            </div>
+                        </div>
+                        <div class="stats-card-body">
+                            <div id="categoryChart" class="category-chart">
+                                <!-- Se llenará con JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations and Schedule -->
+        <section class="section">
+            <div class="container">
+                <div class="stats-row">
+                    <div class="stats-card">
+                        <div class="stats-card-header">
+                            <h3>Ocupación de Espacios</h3>
+                            <div class="stats-period">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Todas las ubicaciones</span>
+                            </div>
+                        </div>
+                        <div class="stats-card-body">
+                            <div id="locationStats" class="location-stats">
+                                <!-- Se llenará con JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card">
+                        <div class="stats-card-header">
+                            <h3>Horarios Más Utilizados</h3>
+                            <div class="stats-period">
+                                <i class="fas fa-clock"></i>
+                                <span>Distribución horaria</span>
+                            </div>
+                        </div>
+                        <div class="stats-card-body">
+                            <div id="scheduleStats" class="schedule-stats">
+                                <!-- Se llenará con JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monthly Trends -->
+        <section class="section">
+            <div class="container">
+                <div class="stats-card full-width">
+                    <div class="stats-card-header">
+                        <h3>Tendencia Mensual de Cursos</h3>
+                        <div class="stats-period">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Enero - Diciembre 2025</span>
+                        </div>
+                    </div>
+                    <div class="stats-card-body">
+                        <div id="monthlyTrend" class="monthly-trend-chart">
+                            <!-- Se llenará con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Types Distribution -->
+        <section class="section">
+            <div class="container">
+                <div class="stats-card full-width">
+                    <div class="stats-card-header">
+                        <h3>Distribución por Tipo de Curso</h3>
+                        <div class="stats-period">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Análisis comparativo</span>
+                        </div>
+                    </div>
+                    <div class="stats-card-body">
+                        <div class="type-distribution-grid">
+                            <div class="type-stat-card vocacional">
+                                <div class="type-stat-header">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <h4>Cursos Vocacionales</h4>
+                                </div>
+                                <div class="type-stat-number" id="vocacionalCount">0</div>
+                                <div class="type-stat-label">cursos activos</div>
+                                <div class="type-stat-participants" id="vocacionalParticipants">0 participantes</div>
+                            </div>
+
+                            <div class="type-stat-card especializado">
+                                <div class="type-stat-header">
+                                    <i class="fas fa-tools"></i>
+                                    <h4>Talleres Especializados</h4>
+                                </div>
+                                <div class="type-stat-number" id="especializadoCount">0</div>
+                                <div class="type-stat-label">talleres activos</div>
+                                <div class="type-stat-participants" id="especializadoParticipants">0 participantes</div>
+                            </div>
+
+                            <div class="type-stat-card prevocacional">
+                                <div class="type-stat-header">
+                                    <i class="fas fa-seedling"></i>
+                                    <h4>Talleres Prevocacionales</h4>
+                                </div>
+                                <div class="type-stat-number" id="prevocacionalCount">0</div>
+                                <div class="type-stat-label">talleres activos</div>
+                                <div class="type-stat-participants" id="prevocacionalParticipants">0 participantes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructors Stats -->
+        <section class="section">
+            <div class="container">
+                <div class="stats-card full-width">
+                    <div class="stats-card-header">
+                        <h3>Instructores Más Activos</h3>
+                        <div class="stats-period">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>Top 10 instructores</span>
+                        </div>
+                    </div>
+                    <div class="stats-card-body">
+                        <div id="instructorStats" class="instructor-stats">
+                            <!-- Se llenará con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Insights -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Análisis y Recomendaciones</h2>
+                <div class="insights-grid">
+                    <div class="insight-card success">
+                        <div class="insight-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Alta Demanda en Culinaria</h4>
+                            <p>El programa Culinaria Profesional mantiene 100% de ocupación con lista de espera.</p>
+                            <span class="insight-action">Considerar abrir segundo grupo</span>
+                        </div>
+                    </div>
+
+                    <div class="insight-card warning">
+                        <div class="insight-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Horarios Vespertinos Saturados</h4>
+                            <p>Los horarios de 6-8 PM tienen alta demanda pero baja disponibilidad de espacios.</p>
+                            <span class="insight-action">Optimizar uso de instalaciones</span>
+                        </div>
+                    </div>
+
+                    <div class="insight-card info">
+                        <div class="insight-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Oportunidad en Tecnología</h4>
+                            <p>Los cursos de computación y tecnología muestran tendencia creciente de inscripciones.</p>
+                            <span class="insight-action">Expandir oferta tecnológica</span>
+                        </div>
+                    </div>
+
+                    <div class="insight-card success">
+                        <div class="insight-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Excelente Tasa de Finalización</h4>
+                            <p>85% de los estudiantes completan sus cursos exitosamente, superando el promedio nacional.</p>
+                            <span class="insight-action">Mantener calidad educativa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Centro de Capacitación</h4>
+                    <p>Formando profesionales para el futuro</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="cursos.html">Cursos</a></li>
+                        <li><a href="calendario.html">Calendario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sistema</h4>
+                    <p>Gestión de Cursos v2.0</p>
+                    <p>&copy; 2025 Todos los derechos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="estadisticas.js"></script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Cursos - Centro de Capacitación</title>
+<link rel="icon" type="image/x-icon" href="CECAP.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+<div class="logo" onclick="window.location.href='index.html'">
+    <img src="CECAP Logo.png" alt="CECAP" class="logo-img">
+    <span class="logo-text">Centro de Capacitación</span>
+</div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="cursos.html" class="nav-link active">Cursos</a></li>
+                        <li><a href="culinaria.html" class="nav-link">Culinaria</a></li>
+                        <li><a href="calendario.html" class="nav-link">Calendario</a></li>
+                        <li><a href="estadisticas.html" class="nav-link">Estadísticas</a></li>
+                    </ul>
+                    <button class="nav-toggle" onclick="toggleMobileNav()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Page Header -->
+        <section class="section">
+            <div class="container">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Gestión de Cursos</h1>
+                        <p class="page-subtitle">Administra todos los cursos y talleres del centro de capacitación</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-primary" onclick="openAddCourseModal()">
+                            <i class="fas fa-plus"></i>
+                            Nuevo Curso
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportCourses()">
+                            <i class="fas fa-download"></i>
+                            Exportar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters and Search -->
+        <section class="section">
+            <div class="container">
+                <div class="filters-section">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Buscar por nombre, instructor, ubicación..." onkeyup="handleSearch()">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="filters-container">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">Todas las Categorías</option>
+                            <option value="Culinaria">Culinaria</option>
+                            <option value="Idiomas">Idiomas</option>
+                            <option value="Confección">Confección</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Tecnología">Tecnología</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                        
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">Todos los Estados</option>
+                            <option value="active">En Progreso</option>
+                            <option value="upcoming">Próximos</option>
+                            <option value="completed">Finalizados</option>
+                            <option value="cancelled">Cancelados</option>
+                        </select>
+                        
+                        <select id="typeFilter" class="filter-select">
+                            <option value="">Todos los Tipos</option>
+                            <option value="Curso Vocacional">Curso Vocacional</option>
+                            <option value="Taller Especializado">Taller Especializado</option>
+                            <option value="Taller Prevocacional">Taller Prevocacional</option>
+                        </select>
+                        
+                        <button class="btn btn-secondary btn-sm" onclick="clearFilters()">
+                            <i class="fas fa-times"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Stats -->
+        <section class="section">
+            <div class="container">
+                <div class="course-stats-grid">
+                    <div class="course-stat-card">
+                        <div class="course-stat-icon active">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="course-stat-content">
+                            <div class="course-stat-number" id="activeCoursesCount">0</div>
+                            <div class="course-stat-label">En Progreso</div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-stat-card">
+                        <div class="course-stat-icon upcoming">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="course-stat-content">
+                            <div class="course-stat-number" id="upcomingCoursesCount">0</div>
+                            <div class="course-stat-label">Próximos</div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-stat-card">
+                        <div class="course-stat-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="course-stat-content">
+                            <div class="course-stat-number" id="completedCoursesCount">0</div>
+                            <div class="course-stat-label">Finalizados</div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-stat-card">
+                        <div class="course-stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="course-stat-content">
+                            <div class="course-stat-number" id="totalParticipantsCount">0</div>
+                            <div class="course-stat-label">Participantes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Grid -->
+        <section class="section">
+            <div class="container">
+                <div class="courses-header">
+                    <div class="courses-count">
+                        <span id="coursesCount">0</span> cursos encontrados
+                    </div>
+                    <div class="view-toggle">
+                        <button class="btn btn-sm active" id="gridViewBtn" onclick="setViewMode('grid')" title="Vista de tarjetas">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="btn btn-sm" id="listViewBtn" onclick="setViewMode('list')" title="Vista de lista">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="coursesContainer" class="courses-grid">
+                    <!-- Los cursos se cargarán aquí dinámicamente -->
+                </div>
+                
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Cargando cursos...</p>
+                </div>
+                
+                <div id="noCoursesMessage" class="no-courses-message" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No se encontraron cursos</h3>
+                    <p>Intenta ajustar los filtros de búsqueda o agrega un nuevo curso.</p>
+                    <button class="btn btn-primary" onclick="openAddCourseModal()">
+                        <i class="fas fa-plus"></i>
+                        Agregar Primer Curso
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Course Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo Curso</h2>
+                <button class="modal-close" onclick="closeCourseModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="courseForm" onsubmit="handleSubmitCourse(event)">
+                    <div class="form-grid">
+                        <!-- Información Básica -->
+                        <div class="form-section">
+                            <h3>Información Básica</h3>
+                            
+                            <div class="form-group">
+                                <label for="courseName" class="form-label">Nombre del Curso *</label>
+                                <input type="text" id="courseName" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="courseCategory" class="form-label">Categoría *</label>
+                                    <select id="courseCategory" class="form-select" required>
+                                        <option value="">Seleccionar categoría</option>
+                                        <option value="Culinaria">Culinaria</option>
+                                        <option value="Idiomas">Idiomas</option>
+                                        <option value="Confección">Confección</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Tecnología">Tecnología</option>
+                                        <option value="Otros">Otros</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="courseType" class="form-label">Tipo de Curso *</label>
+                                    <select id="courseType" class="form-select" required>
+                                        <option value="">Seleccionar tipo</option>
+                                        <option value="Curso Vocacional">Curso Vocacional</option>
+                                        <option value="Taller Especializado">Taller Especializado</option>
+                                        <option value="Taller Prevocacional">Taller Prevocacional</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fechas y Horarios -->
+                        <div class="form-section">
+                            <h3>Fechas y Horarios</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="startDate" class="form-label">Fecha de Inicio *</label>
+                                    <input type="date" id="startDate" class="form-input" required onchange="validateDates()">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="endDate" class="form-label">Fecha de Finalización *</label>
+                                    <input type="date" id="endDate" class="form-input" required onchange="validateDates()">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="startTime" class="form-label">Hora de Inicio *</label>
+                                    <input type="time" id="startTime" class="form-input" required onchange="validateTimes()">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="endTime" class="form-label">Hora de Finalización *</label>
+                                    <input type="time" id="endTime" class="form-input" required onchange="validateTimes()">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="courseDays" class="form-label">Días de la Semana *</label>
+                                <div class="days-selector">
+                                    <label class="day-checkbox">
+                                        <input type="checkbox" value="Lunes">
+                                        <span>Lun</span>
+                                    </label>
+                                    <label class="day-checkbox">
+                                        <input type="checkbox" value="Martes">
+                                        <span>Mar</span>
+                                    </label>
+                                    <label class="day-checkbox">
+                                        <input type="checkbox" value="Miércoles">
+                                        <span>Mié</span>
+                                    </label>
+                                    <label class="day-checkbox">
+                                        <input type="checkbox" value="Jueves">
+                                        <span>Jue</span>
+                                    </label>
+                                    <label class="day-checkbox">
+                                        <input type="checkbox" value="Viernes">
+                                        <span>Vie</span>
+                                    </label>
+                                    <label class="day-checkbox">
+                                        <input type="checkbox" value="Sábado">
+                                        <span>Sáb</span>
+                                    </label>
+                                    <label class="day-checkbox">
+                                        <input type="checkbox" value="Domingo">
+                                        <span>Dom</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ubicación e Instructor -->
+                        <div class="form-section">
+                            <h3>Ubicación e Instructor</h3>
+                            
+                            <div class="form-group">
+                                <label for="courseLocation" class="form-label">Ubicación *</label>
+                                <input type="text" id="courseLocation" class="form-input" required 
+                                       placeholder="Ej: Salón, Cocina de Culinaria, Laboratorio..." 
+                                       onchange="checkScheduleConflict()">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="courseInstructor" class="form-label">Instructor *</label>
+                                <input type="text" id="courseInstructor" class="form-input" required 
+                                       placeholder="Nombre del instructor o instructores">
+                            </div>
+                        </div>
+
+                        <!-- Participantes -->
+                        <div class="form-section">
+                            <h3>Participantes</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="womenParticipants" class="form-label">Participantes Mujeres</label>
+                                    <input type="number" id="womenParticipants" class="form-input" min="0" value="0">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="menParticipants" class="form-label">Participantes Hombres</label>
+                                    <input type="number" id="menParticipants" class="form-input" min="0" value="0">
+                                </div>
+                            </div>
+                            
+                            <div class="participants-total">
+                                Total: <span id="totalParticipants">0</span> participantes
+                            </div>
+                        </div>
+
+                        <!-- Descripción y Notas -->
+                        <div class="form-section full-width">
+                            <h3>Descripción y Notas</h3>
+                            
+                            <div class="form-group">
+                                <label for="courseDescription" class="form-label">Descripción del Curso</label>
+                                <textarea id="courseDescription" class="form-textarea" rows="3" 
+                                          placeholder="Describe el contenido, objetivos y metodología del curso..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="courseNotes" class="form-label">Notas Adicionales</label>
+                                <textarea id="courseNotes" class="form-textarea" rows="2" 
+                                          placeholder="Información adicional, prerrequisitos, materiales necesarios..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Culinaria Module Options -->
+                        <div class="form-section full-width">
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="isCulinariaModule" onchange="toggleCulinariaOptions()">
+                                    <span>Es parte del programa Culinaria Profesional</span>
+                                </label>
+                            </div>
+                            
+                            <div id="culinariaOptions" class="culinaria-options" style="display: none;">
+                                <div class="form-group">
+                                    <label for="moduleNumber" class="form-label">Módulo</label>
+                                    <select id="moduleNumber" class="form-select">
+                                        <option value="1">Módulo 1 - Fundamentos</option>
+                                        <option value="2">Módulo 2 - Especialización</option>
+                                        <option value="3">Módulo 3 - Profesionalización</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Warning Messages -->
+                    <div id="scheduleWarning" class="warning-message" style="display: none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Advertencia: Existe un conflicto de horario con otro curso en esta ubicación.</span>
+                    </div>
+                    
+                    <div id="validationErrors" class="error-message" style="display: none;">
+                        <!-- Los errores de validación se mostrarán aquí -->
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeCourseModal()">
+                    Cancelar
+                </button>
+                <button type="submit" form="courseForm" class="btn btn-primary" id="submitBtn">
+                    <i class="fas fa-save"></i>
+                    Guardar Curso
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div id="courseDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailModalTitle">Detalles del Curso</h2>
+                <button class="modal-close" onclick="closeCourseDetailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div id="courseDetailContent">
+                    <!-- El contenido se cargará dinámicamente -->
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeCourseDetailModal()">
+                    Cerrar
+                </button>
+                <button type="button" class="btn btn-warning" onclick="editCourseFromDetail()">
+                    <i class="fas fa-edit"></i>
+                    Editar
+                </button>
+                <button type="button" class="btn btn-error" onclick="deleteCourseFromDetail()">
+                    <i class="fas fa-trash"></i>
+                    Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Centro de Capacitación</h4>
+                    <p>Formando profesionales para el futuro</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="cursos.html">Cursos</a></li>
+                        <li><a href="calendario.html">Calendario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sistema</h4>
+                    <p>Gestión de Cursos v2.0</p>
+                    <p>&copy; 2025 Todos los derechos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="cursos.js"></script>
+</body>
+</html>
